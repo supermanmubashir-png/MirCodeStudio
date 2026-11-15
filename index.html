@@ -857,7 +857,7 @@
             <div class="category-filter" id="categoryFilter">
                 <button class="filter-chip active" data-category="all">⚡ All <span class="chip-count">10</span></button>
                 <button class="filter-chip" data-category="favorites">⭐ Favorites <span class="chip-count" id="favCount">0</span></button>
-                <button class="filter-chip" data-category="ai">🤖 AI <span class="chip-count">5</span></button>
+                <button class="filter-chip" data-category="ai">🤖 AI <span class="chip-count" id="aiCount">6</span></button>
                 <button class="filter-chip" data-category="quran-reader">📖 Quran Reader <span class="chip-count">3</span></button>
                 <button class="filter-chip" data-category="quranic">🕋 Quranic <span class="chip-count">4</span></button>
                 <button class="filter-chip" data-category="social">💬 Social <span class="chip-count">1</span></button>
@@ -879,6 +879,29 @@
         <section id="newsView" class="view-section">
             <div class="news-container">
                 <div class="news-card featured">
+                    <span class="news-date">29-10-2026 • Thursday</span>
+                    <h3>⚡ UtiliX AI Major Upgrade Released!</h3>
+                    <p><strong>UtiliX AI</strong> has received a massive core architecture upgrade today! Bringing ultra-low latency response pipelines, multi-turn reasoning capabilities, and enhanced cross-app integration across the entire MIR Code Studio ecosystem.</p>
+                    <p><strong>Upgrade Highlights:</strong></p>
+                    <ul>
+                        <li>Significantly faster client-side processing speeds and improved memory optimization.</li>
+                        <li>Enhanced contextual assistance for daily problem-solving, doubt clarification, and code organization.</li>
+                        <li>Deeper backend integration for SyncBee, Smart Notes, and ecosystem AI tools.</li>
+                    </ul>
+                </div>
+
+                <div class="news-card">
+                    <span class="news-date">28-10-2026 • Wednesday</span>
+                    <h3>🌙 Noor Al Quran Powered by AyahAI & AI Tab Integration</h3>
+                    <p><strong>Noor Al Quran</strong> has received a major intelligence upgrade! It is now directly supercharged by <strong>AyahAI</strong>, providing instant contextual verse insights and Quranic commentary directly in your reading flow.</p>
+                    <p><strong>Update Details:</strong></p>
+                    <ul>
+                        <li>Direct AyahAI integration for deep verse comprehension and scholarly insights.</li>
+                        <li>Categorized under the <strong>AI</strong> filtering tab alongside AyahAI, UtiliX, Smart Notes, SyncBee, and Quran Reader+.</li>
+                    </ul>
+                </div>
+
+                <div class="news-card">
                     <span class="news-date">25-10-2026 • Sunday</span>
                     <h3>🎉 10 Successful Progressive Web Apps Milestone Achieved!</h3>
                     <p><strong>MIR Code Studio</strong> has officially reached a monumental milestone today! We have successfully engineered, deployed, and integrated <strong>10 high-performance Progressive Web Applications (PWAs)</strong> into our unified master studio ecosystem.</p>
@@ -889,7 +912,7 @@
                         <li><strong>AyahAI:</strong> Flagship conversational intelligence engine built specifically for profound Islamic scholarship and general knowledge exploration.</li>
                         <li><strong>Quran Reader+:</strong> Premium digital Quran reading experience supercharged with direct AyahAI contextual insights.</li>
                         <li><strong>Quran Hub:</strong> Multi-engine container providing 7 different Quran reader apps in one unified seamless interface.</li>
-                        <li><strong>Noor Al Quran:</strong> Our most advanced Quran reader featuring rich typography, deep search capabilities, and immersive reciter features.</li>
+                        <li><strong>Noor Al Quran:</strong> Advanced Quran reader supercharged by AyahAI.</li>
                         <li><strong>Smart Notes:</strong> Highly organized quick note-taking tool integrated with UtiliX AI text summarization and automatic categorization.</li>
                         <li><strong>Windows 12:</strong> Futuristic client-side desktop operating system web container featuring fluid desktop layouts and settings.</li>
                         <li><strong>Speedometer:</strong> Precision real-time GPS speed and travel metrics tracker for vehicle and journey monitoring.</li>
@@ -1191,7 +1214,7 @@
                 <div class="setting-item">
                     <div class="setting-info">
                         <span class="setting-name">MIR Code Studio Ecosystem</span>
-                        <span class="setting-desc">PWA v4.6.0 (Master Edition) • Developed by Mubashir</span>
+                        <span class="setting-desc">PWA v4.7.0 (Master Edition) • Developed by Mubashir</span>
                     </div>
                     <span style="font-size: 0.9rem; color: var(--accent-color); font-weight: 800;">10 APPS LIVE</span>
                 </div>
@@ -1271,8 +1294,8 @@
                 title: 'NOOR AL QURAN',
                 url: 'https://supermanmubashir-png.github.io/NoorAlQuraan/',
                 icon: '🌙',
-                description: 'Most advanced Quran reader',
-                categories: ['quranic', 'quran-reader'],
+                description: 'Most advanced Quran reader powered by AyahAI',
+                categories: ['ai', 'quranic', 'quran-reader'],
                 favorite: false
             },
             {
@@ -1317,7 +1340,7 @@
         let savedApps = JSON.parse(localStorage.getItem('mir_code_studio_apps')) || [];
         let apps = defaultApps.map(defApp => {
             const existing = savedApps.find(s => s.id === defApp.id || (defApp.id === 'syncbee' && s.id === 'connectly') || (defApp.id === 'quran-reader-plus' && s.id === 'quraan-pro'));
-            return existing ? { ...defApp, favorite: existing.favorite, categories: defApp.categories } : defApp;
+            return existing ? { ...defApp, favorite: existing.favorite, categories: defApp.categories, description: defApp.description } : defApp;
         });
 
         let currentFilter = 'all';
@@ -1336,6 +1359,7 @@
         const headerTitle = document.getElementById('headerTitle');
         const controlsBar = document.getElementById('controlsBar');
         const favCount = document.getElementById('favCount');
+        const aiCount = document.getElementById('aiCount');
 
         // Redirect / Version Switch Handling
         const savedRedirectFile = localStorage.getItem('mir_code_studio_redirect_file') || 'old.html';
@@ -1416,6 +1440,9 @@
 
             const favs = apps.filter(a => a.favorite).length;
             if(favCount) favCount.textContent = favs;
+
+            const ais = apps.filter(a => (a.categories || []).includes('ai')).length;
+            if(aiCount) aiCount.textContent = ais;
 
             let filtered = apps.filter(app => {
                 const matchesSearch = app.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
