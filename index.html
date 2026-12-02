@@ -1,37 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MIR Code Studio - Master PWA Ecosystem</title>
-    <link rel="manifest" href="manifest.json">
+    <title>MirCodeStudio → MirOne | A New Era Begins</title>
     <meta name="theme-color" content="#030712">
     <style>
         :root {
             --bg-color: #030712;
-            --card-bg: rgba(15, 23, 42, 0.88);
-            --card-hover: rgba(30, 41, 59, 0.98);
-            --border-color: rgba(56, 189, 248, 0.28);
+            --card-bg: rgba(15, 23, 42, 0.72);
             --text-primary: #ffffff;
             --text-secondary: #cbd5e1;
-            --accent-glow: rgba(56, 189, 248, 0.5);
-            --accent-color: #38bdf8;
+            --accent-cyan: #38bdf8;
             --accent-purple: #a855f7;
             --accent-pink: #ec4899;
             --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        [data-theme="light"] {
-            --bg-color: #f8fafc;
-            --card-bg: rgba(255, 255, 255, 0.96);
-            --card-hover: rgba(255, 255, 255, 1);
-            --border-color: rgba(14, 165, 233, 0.3);
-            --text-primary: #0f172a;
-            --text-secondary: #334155;
-            --accent-glow: rgba(14, 165, 233, 0.35);
-            --accent-color: #0284c7;
-            --accent-purple: #9333ea;
-            --accent-pink: #db2777;
         }
 
         * {
@@ -43,1541 +26,408 @@
             text-rendering: optimizeLegibility;
         }
 
-        /* Continuous Dynamic Background */
         body {
             font-family: var(--font-family);
             background-color: var(--bg-color);
-            background-image: 
-                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.2) 0%, transparent 45%),
-                radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.2) 0%, transparent 45%),
-                radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.15) 0%, transparent 60%);
-            background-attachment: fixed;
             color: var(--text-primary);
             min-height: 100vh;
             display: flex;
-            flex-direction: column;
-            transition: background-color 0.4s ease;
-            padding-bottom: 110px;
-            overflow-x: hidden;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
             position: relative;
+            padding: 1.5rem;
+        }
+
+        /* Ambient Animated Aura Orbs */
+        .aura-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(95px);
+            opacity: 0.45;
+            pointer-events: none;
+            z-index: 0;
+            animation: orbDrift 12s infinite alternate ease-in-out;
+        }
+
+        .orb-1 {
+            width: 420px;
+            height: 420px;
+            background: var(--accent-cyan);
+            top: -10%;
+            left: -5%;
+        }
+
+        .orb-2 {
+            width: 460px;
+            height: 460px;
+            background: var(--accent-purple);
+            bottom: -12%;
+            right: -5%;
+            animation-delay: -4s;
+        }
+
+        .orb-3 {
+            width: 340px;
+            height: 340px;
+            background: var(--accent-pink);
+            top: 40%;
+            left: 55%;
+            animation-delay: -8s;
         }
 
         #bgCanvas {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: 0;
-            opacity: 0.95;
+            z-index: 1;
         }
 
-        /* 100x Ultra-Enhanced Keyframe Animations */
-        @keyframes rainbowGlowBorder {
-            0% { 
-                border-color: rgba(56, 189, 248, 0.95); 
-                box-shadow: 0 0 35px rgba(56, 189, 248, 0.45), inset 0 0 15px rgba(56, 189, 248, 0.18); 
+        /* Keyframe Animations */
+        @keyframes orbDrift {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(45px, -35px) scale(1.12); }
+            100% { transform: translate(-30px, 40px) scale(0.95); }
+        }
+
+        @keyframes rainbowBorder {
+            0% {
+                border-color: rgba(56, 189, 248, 0.85);
+                box-shadow: 0 25px 70px rgba(56, 189, 248, 0.25), inset 0 0 24px rgba(56, 189, 248, 0.12);
             }
-            33% { 
-                border-color: rgba(168, 85, 247, 0.95); 
-                box-shadow: 0 0 45px rgba(168, 85, 247, 0.6), inset 0 0 20px rgba(168, 85, 247, 0.22); 
+            33% {
+                border-color: rgba(168, 85, 247, 0.85);
+                box-shadow: 0 25px 70px rgba(168, 85, 247, 0.3), inset 0 0 24px rgba(168, 85, 247, 0.15);
             }
-            66% { 
-                border-color: rgba(236, 72, 153, 0.95); 
-                box-shadow: 0 0 45px rgba(236, 72, 153, 0.6), inset 0 0 20px rgba(236, 72, 153, 0.22); 
+            66% {
+                border-color: rgba(236, 72, 153, 0.85);
+                box-shadow: 0 25px 70px rgba(236, 72, 153, 0.3), inset 0 0 24px rgba(236, 72, 153, 0.15);
             }
-            100% { 
-                border-color: rgba(56, 189, 248, 0.95); 
-                box-shadow: 0 0 35px rgba(56, 189, 248, 0.45), inset 0 0 15px rgba(56, 189, 248, 0.18); 
+            100% {
+                border-color: rgba(56, 189, 248, 0.85);
+                box-shadow: 0 25px 70px rgba(56, 189, 248, 0.25), inset 0 0 24px rgba(56, 189, 248, 0.12);
             }
         }
 
-        @keyframes infiniteShimmer {
+        @keyframes gradientShift {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
 
-        @keyframes floatPulse3D {
-            0%, 100% { transform: translateY(0px) scale(1); }
-            50% { transform: translateY(-7px) scale(1.02); }
+        @keyframes cardEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(35px) scale(0.94);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
-        @keyframes badgeOrbit3D {
-            0% { transform: scale(1) rotate(0deg); }
-            50% { transform: scale(1.08) rotate(4deg); }
-            100% { transform: scale(1) rotate(0deg); }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
         }
 
-        @keyframes iconSpinSlow {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        @keyframes arrowPulse {
+            0%, 100% { transform: translateX(0); opacity: 0.85; }
+            50% { transform: translateX(6px); opacity: 1; }
         }
 
-        @keyframes cardLightSweep {
-            0% { transform: translateX(-150%) skewX(-30deg); }
-            100% { transform: translateX(280%) skewX(-30deg); }
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-160%) skewX(-25deg); }
+            100% { transform: translateX(300%) skewX(-25deg); }
         }
 
-        /* Header & Brand Container */
-        header {
-            padding: 2.5rem 1.5rem 1rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.25rem;
-            max-width: 900px;
-            margin: 0 auto;
-            width: 100%;
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            70% { transform: scale(1.22); opacity: 0; }
+            100% { transform: scale(1.22); opacity: 0; }
+        }
+
+        /* Main Transition Card */
+        .transition-card {
             position: relative;
             z-index: 2;
-        }
-
-        .header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
             width: 100%;
+            max-width: 640px;
+            background: var(--card-bg);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 2px solid rgba(56, 189, 248, 0.85);
+            border-radius: 34px;
+            padding: 3.25rem 2.25rem;
+            text-align: center;
+            overflow: hidden;
+            animation: cardEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+                       rainbowBorder 4.5s infinite ease-in-out,
+                       floatSlow 6s infinite ease-in-out;
         }
 
-        .brand {
+        .transition-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+            animation: shimmerSweep 4s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        /* Eyebrow Badge */
+        .era-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.5rem 1.25rem;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: var(--accent-cyan);
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.25);
+        }
+
+        .era-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 10px var(--accent-cyan);
+            position: relative;
+        }
+
+        .era-dot::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-cyan);
+            animation: pulseRing 1.8s infinite ease-out;
+        }
+
+        /* Brand Evolution Title */
+        .brand-evolution {
             display: flex;
             align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
             gap: 0.85rem;
+            margin-bottom: 1.5rem;
+            font-size: clamp(1.85rem, 5vw, 2.85rem);
+            font-weight: 900;
+            letter-spacing: -0.8px;
         }
 
-        .brand-logo {
-            font-size: 2.85rem;
+        .old-brand {
+            color: #94a3b8;
+            position: relative;
+            opacity: 0.85;
+        }
+
+        .evolution-arrow {
+            color: var(--accent-cyan);
+            display: inline-block;
+            animation: arrowPulse 1.6s infinite ease-in-out;
+        }
+
+        .new-brand {
             background: linear-gradient(135deg, #38bdf8, #a855f7, #ec4899, #38bdf8);
             background-size: 300% 300%;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: infiniteShimmer 4s ease infinite, floatPulse3D 4s ease-in-out infinite;
+            animation: gradientShift 3.5s ease infinite;
+            filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.45));
         }
 
-        .brand-info {
-            display: flex;
-            flex-direction: column;
-        }
-
-        h1 {
-            font-size: 1.9rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
+        /* Subtitle & Vision Copy */
+        .succeeds-line {
+            font-size: 1.2rem;
+            font-weight: 700;
             color: var(--text-primary);
+            margin-bottom: 0.65rem;
         }
 
-        .credit-tag {
-            font-size: 0.82rem;
-            color: var(--accent-color);
-            font-weight: 800;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
+        .vision-copy {
+            font-size: 1.02rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            max-width: 480px;
+            margin: 0 auto 2.25rem;
         }
 
-        .header-actions {
-            display: flex;
-            gap: 0.75rem;
-        }
-
-        .icon-btn {
-            background: var(--card-bg);
-            border: 1.5px solid var(--border-color);
-            color: var(--text-primary);
-            width: 48px;
-            height: 48px;
-            border-radius: 16px;
-            display: flex;
+        /* Launch Button */
+        .launch-btn {
+            position: relative;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            font-size: 1.25rem;
-            position: relative;
-            overflow: hidden;
-            animation: rainbowGlowBorder 5s infinite ease-in-out;
-        }
-
-        .icon-btn:hover {
-            background: var(--card-hover);
-            transform: translateY(-3px) scale(1.1);
-        }
-
-        /* Ultra-Enhanced Festive Milestone Banner (Crisp & Clickable) */
-        .milestone-banner {
-            width: 100%;
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.3), rgba(236, 72, 153, 0.28));
-            background-size: 300% 300%;
-            border: 2px solid rgba(56, 189, 248, 0.85);
-            border-radius: 22px;
-            padding: 1.2rem 1.65rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            animation: rainbowGlowBorder 3.5s infinite ease-in-out, infiniteShimmer 5s ease infinite, floatPulse3D 3.5s infinite ease-in-out;
-            box-shadow: 0 15px 45px rgba(56, 189, 248, 0.4);
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .milestone-banner:hover {
-            transform: translateY(-3px) scale(1.01);
-            box-shadow: 0 20px 60px rgba(168, 85, 247, 0.55);
-            border-color: #a855f7;
-        }
-
-        .milestone-banner::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 45%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-            animation: cardLightSweep 3.5s infinite ease-in-out;
-        }
-
-        .milestone-left {
-            display: flex;
-            align-items: center;
-            gap: 0.95rem;
-        }
-
-        .milestone-icon {
-            font-size: 2.25rem;
-            animation: iconSpinSlow 10s linear infinite;
-        }
-
-        .milestone-title {
-            font-size: 1.12rem;
-            font-weight: 800;
-            color: var(--text-primary);
-        }
-
-        .milestone-subtitle {
-            font-size: 0.88rem;
-            color: var(--text-secondary);
-            font-weight: 600;
-        }
-
-        .app-count-badge {
+            gap: 0.7rem;
+            padding: 1.05rem 2.5rem;
+            border-radius: 999px;
             background: linear-gradient(135deg, #38bdf8, #a855f7, #ec4899);
             background-size: 200% 200%;
             color: #ffffff;
-            font-weight: 800;
-            font-size: 0.95rem;
-            padding: 0.55rem 1.35rem;
-            border-radius: 30px;
-            box-shadow: 0 6px 25px rgba(56, 189, 248, 0.65);
-            white-space: nowrap;
-            animation: badgeOrbit3D 2.5s infinite ease-in-out, infiniteShimmer 4s ease infinite;
-        }
-
-        /* Search & Filter Controls */
-        .controls-bar {
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
-            width: 100%;
-        }
-
-        .search-box {
-            width: 100%;
-            position: relative;
-        }
-
-        .search-box input {
-            width: 100%;
-            padding: 1rem 1rem 1rem 3.1rem;
-            background: var(--card-bg);
-            border: 1.5px solid var(--border-color);
-            border-radius: 18px;
-            color: var(--text-primary);
-            font-size: 1.02rem;
-            font-weight: 600;
-            outline: none;
-            transition: all 0.3s ease;
-        }
-
-        .search-box input:focus {
-            border-color: var(--accent-color);
-            box-shadow: 0 0 30px var(--accent-glow);
-            background: var(--card-hover);
-        }
-
-        .search-icon {
-            position: absolute;
-            left: 1.15rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--accent-color);
-            font-size: 1.25rem;
-        }
-
-        /* Category Filter Chips */
-        .category-filter {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.65rem;
-            width: 100%;
-            justify-content: flex-start;
-        }
-
-        .filter-chip {
-            background: var(--card-bg);
-            border: 1.5px solid var(--border-color);
-            color: var(--text-secondary);
-            padding: 0.6rem 1.2rem;
-            border-radius: 24px;
-            font-size: 0.9rem;
-            font-weight: 800;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .filter-chip.active, .filter-chip:hover {
-            background: linear-gradient(135deg, var(--accent-color), var(--accent-purple));
-            color: #ffffff;
-            border-color: transparent;
-            box-shadow: 0 8px 25px var(--accent-glow);
-            transform: translateY(-3px) scale(1.03);
-        }
-
-        .chip-count {
-            background: rgba(255, 255, 255, 0.35);
-            padding: 0.15rem 0.55rem;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 800;
-            color: #ffffff;
-        }
-
-        /* Main Container */
-        main {
-            flex: 1;
-            max-width: 900px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 1rem 1.5rem 3rem;
-            position: relative;
-            z-index: 2;
-        }
-
-        .view-section {
-            display: none;
-        }
-
-        .view-section.active {
-            display: block;
-        }
-
-        .grid-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 1.5rem;
-        }
-
-        /* Ultra-Enhanced 100x Glowing App Cards */
-        .pwa-card {
-            background: var(--card-bg);
-            border: 1.5px solid var(--border-color);
-            border-radius: 26px;
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            text-decoration: none;
-            color: var(--text-primary);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
-            animation: floatPulse3D 6s infinite ease-in-out;
-        }
-
-        .pwa-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at top right, var(--accent-glow), transparent 70%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            pointer-events: none;
-        }
-
-        .pwa-card::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 60%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .pwa-card:hover {
-            transform: translateY(-10px) scale(1.035);
-            border-color: var(--accent-color);
-            background: var(--card-hover);
-            box-shadow: 0 30px 60px rgba(56, 189, 248, 0.4);
-            animation: rainbowGlowBorder 2.8s infinite ease-in-out;
-        }
-
-        .pwa-card:hover::before, .pwa-card:hover::after {
-            opacity: 1;
-            animation: cardLightSweep 2s infinite ease-in-out;
-        }
-
-        .card-header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            margin-bottom: 1.1rem;
-        }
-
-        .icon-wrapper {
-            width: 60px;
-            height: 60px;
-            border-radius: 20px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1.5px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.12);
-        }
-
-        .pwa-card:hover .icon-wrapper {
-            transform: scale(1.18) rotate(8deg);
-            border-color: var(--accent-color);
-            box-shadow: 0 0 25px var(--accent-glow);
-        }
-
-        .card-actions {
-            display: flex;
-            gap: 0.4rem;
-        }
-
-        .action-icon-btn {
-            background: transparent;
-            border: none;
-            color: var(--text-secondary);
-            cursor: pointer;
-            padding: 8px;
-            font-size: 1.25rem;
-            border-radius: 12px;
-            transition: all 0.2s;
-        }
-
-        .action-icon-btn:hover {
-            color: var(--accent-color);
-            background: var(--border-color);
-        }
-
-        .action-icon-btn.favorite.active {
-            color: #ef4444;
-            transform: scale(1.25);
-        }
-
-        .label {
-            font-size: 1.2rem;
-            font-weight: 800;
-            margin-bottom: 0.5rem;
-            letter-spacing: -0.3px;
-            color: var(--text-primary);
-        }
-
-        .description {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-            line-height: 1.6;
-            margin-bottom: 1.4rem;
-            flex: 1;
-            font-weight: 600;
-        }
-
-        .card-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-top: 1.5px solid var(--border-color);
-            padding-top: 0.95rem;
-        }
-
-        .badge-list {
-            display: flex;
-            gap: 0.4rem;
-            flex-wrap: wrap;
-        }
-
-        .badge {
-            font-size: 0.75rem;
-            padding: 0.3rem 0.8rem;
-            border-radius: 10px;
-            background: var(--border-color);
-            color: var(--text-primary);
-            font-weight: 800;
-            text-transform: uppercase;
-        }
-
-        .launch-hint {
-            font-size: 0.9rem;
-            font-weight: 800;
-            color: var(--accent-color);
-            display: flex;
-            align-items: center;
-            gap: 0.3rem;
-            transition: transform 0.2s;
-        }
-
-        .pwa-card:hover .launch-hint {
-            transform: translateX(5px);
-        }
-
-        /* News Cards - Full Restored Details */
-        .news-container {
-            display: flex;
-            flex-direction: column;
-            gap: 1.6rem;
-        }
-
-        .news-card {
-            background: var(--card-bg);
-            border: 1.5px solid var(--border-color);
-            border-radius: 26px;
-            padding: 1.9rem;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.3s, border-color 0.3s;
-            animation: floatPulse3D 7s infinite ease-in-out;
-        }
-
-        .news-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent-color);
-        }
-
-        .news-card.featured {
-            border-color: var(--accent-color);
-            animation: rainbowGlowBorder 3.5s infinite ease-in-out, floatPulse3D 6s infinite ease-in-out;
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(168, 85, 247, 0.18), rgba(236, 72, 153, 0.12));
-        }
-
-        .news-date {
-            font-size: 0.88rem;
-            font-weight: 800;
-            color: var(--accent-color);
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            margin-bottom: 0.5rem;
-            display: block;
-        }
-
-        .news-card h3 {
-            font-size: 1.45rem;
-            font-weight: 800;
-            margin-bottom: 0.85rem;
-            color: var(--text-primary);
-        }
-
-        .news-card p {
-            font-size: 1.02rem;
-            color: var(--text-secondary);
-            line-height: 1.7;
-            margin-bottom: 0.9rem;
-            font-weight: 600;
-        }
-
-        .news-card ul {
-            margin-left: 1.3rem;
-            color: var(--text-secondary);
-            font-size: 1rem;
-            line-height: 1.7;
-            font-weight: 600;
-        }
-
-        .news-card li {
-            margin-bottom: 0.5rem;
-        }
-
-        /* Settings Panel - Restored & Expanded Real Options */
-        .settings-container {
-            display: flex;
-            flex-direction: column;
-            gap: 1.2rem;
-        }
-
-        .setting-group-title {
-            font-size: 0.95rem;
-            font-weight: 800;
-            color: var(--accent-color);
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            margin-top: 1.4rem;
-            margin-bottom: 0.5rem;
-            padding-left: 0.5rem;
-        }
-
-        .setting-item {
-            background: var(--card-bg);
-            border: 1.5px solid var(--border-color);
-            border-radius: 22px;
-            padding: 1.25rem 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            transition: all 0.25s ease;
-        }
-
-        .setting-item:hover {
-            background: var(--card-hover);
-            border-color: var(--accent-color);
-            box-shadow: 0 8px 25px rgba(56, 189, 248, 0.25);
-        }
-
-        .setting-info {
-            display: flex;
-            flex-direction: column;
-            gap: 0.3rem;
-        }
-
-        .setting-name {
             font-size: 1.1rem;
             font-weight: 800;
-            color: var(--text-primary);
-        }
-
-        .setting-desc {
-            font-size: 0.88rem;
-            color: var(--text-secondary);
-            font-weight: 600;
-        }
-
-        /* Custom Controls */
-        .switch {
-            position: relative;
-            display: inline-block;
-            width: 56px;
-            height: 30px;
-        }
-
-        .switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-
-        .slider {
-            position: absolute;
+            text-decoration: none;
+            letter-spacing: 0.3px;
+            border: none;
             cursor: pointer;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-color: var(--border-color);
-            transition: .3s;
-            border-radius: 30px;
+            box-shadow: 0 12px 35px rgba(168, 85, 247, 0.5);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+            animation: gradientShift 3s ease infinite;
+            overflow: hidden;
         }
 
-        .slider:before {
+        .launch-btn::after {
+            content: '';
             position: absolute;
-            content: "";
-            height: 24px;
-            width: 24px;
-            left: 3px;
-            bottom: 3px;
-            background-color: white;
-            transition: .3s;
-            border-radius: 50%;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            animation: shimmerSweep 2.5s infinite ease-in-out;
         }
 
-        input:checked + .slider {
-            background-color: var(--accent-color);
-            box-shadow: 0 0 15px var(--accent-glow);
+        .launch-btn:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 18px 45px rgba(56, 189, 248, 0.65);
         }
 
-        input:checked + .slider:before {
-            transform: translateX(26px);
+        .launch-btn:active {
+            transform: scale(0.98);
         }
 
-        .setting-select, .setting-btn, .setting-input {
-            background: var(--bg-color);
-            border: 1.5px solid var(--border-color);
-            color: var(--text-primary);
-            padding: 0.6rem 1.15rem;
-            border-radius: 14px;
-            font-size: 0.95rem;
-            font-weight: 800;
-            outline: none;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .setting-input {
-            width: 140px;
-            text-align: center;
-        }
-
-        .setting-select:focus, .setting-btn:hover, .setting-input:focus {
-            border-color: var(--accent-color);
-            box-shadow: 0 0 15px var(--accent-glow);
-        }
-
-        /* Floating Bottom Navigation Dock */
-        .bottom-nav {
-            position: fixed;
-            bottom: 18px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: calc(100% - 32px);
-            max-width: 480px;
-            background: var(--card-bg);
-            border: 1.5px solid var(--border-color);
-            border-radius: 34px;
-            display: flex;
-            justify-content: space-around;
-            padding: 8px 16px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-            z-index: 1000;
-            animation: rainbowGlowBorder 4s infinite ease-in-out;
-        }
-
-        .nav-item {
-            flex: 1;
+        /* 5-Second Auto-Redirect Timer */
+        .redirect-box {
+            margin-top: 2.25rem;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 3px;
-            background: transparent;
-            border: none;
+            gap: 0.75rem;
+        }
+
+        .timer-text {
+            font-size: 0.92rem;
+            font-weight: 700;
             color: var(--text-secondary);
-            cursor: pointer;
-            padding: 8px 0;
-            border-radius: 24px;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            font-size: 0.8rem;
-            font-weight: 800;
         }
 
-        .nav-item .nav-icon {
-            font-size: 1.4rem;
-            transition: transform 0.3s;
+        .timer-text span {
+            color: var(--accent-cyan);
+            font-weight: 900;
+            font-size: 1.05rem;
         }
 
-        .nav-item.active {
-            background: linear-gradient(135deg, var(--accent-color), var(--accent-purple));
-            color: #ffffff;
-            box-shadow: 0 5px 20px var(--accent-glow);
+        .progress-track {
+            width: 100%;
+            max-width: 280px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid rgba(56, 189, 248, 0.25);
         }
 
-        .nav-item.active .nav-icon {
-            transform: scale(1.2);
+        .progress-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899);
+            border-radius: 999px;
+            transform-origin: left;
+            transition: transform 0.1s linear;
         }
 
-        /* Toast Notifications */
-        .toast {
-            position: fixed;
-            bottom: 105px;
-            left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            background: var(--card-bg);
-            border: 1.5px solid var(--accent-color);
-            color: var(--text-primary);
-            padding: 0.95rem 1.9rem;
-            border-radius: 18px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            z-index: 1100;
-            font-size: 0.98rem;
-            font-weight: 800;
-        }
-
-        .toast.show {
-            transform: translateX(-50%) translateY(0);
-        }
-
-        /* Empty State */
-        .empty-state {
-            grid-column: 1 / -1;
-            text-align: center;
-            padding: 4rem 2rem;
-            color: var(--text-secondary);
-            font-weight: 800;
-        }
-
-        .empty-state span {
-            font-size: 3.8rem;
-            display: block;
-            margin-bottom: 1rem;
-            animation: floatPulse3D 3s infinite ease-in-out;
+        @media (max-width: 480px) {
+            .transition-card {
+                padding: 2.5rem 1.4rem;
+                border-radius: 28px;
+            }
+            .launch-btn {
+                width: 100%;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Particle Background Canvas Layer -->
+    <div class="aura-orb orb-1"></div>
+    <div class="aura-orb orb-2"></div>
+    <div class="aura-orb orb-3"></div>
     <canvas id="bgCanvas"></canvas>
 
-    <header id="mainHeader">
-        <div class="header-top">
-            <div class="brand">
-                <span class="brand-logo">💻</span>
-                <div class="brand-info">
-                    <h1 id="headerTitle">MIR Code Studio</h1>
-                    <span class="credit-tag">Made by Mubashir</span>
-                </div>
-            </div>
-            <div class="header-actions">
-                <button class="icon-btn" id="themeToggle" title="Toggle Theme">🌓</button>
-            </div>
+    <main class="transition-card">
+        <div class="era-badge">
+            <span class="era-dot"></span>
+            <span>A NEW ERA BEGINS.</span>
         </div>
 
-        <!-- Festive Milestone Banner -->
-        <div class="milestone-banner" id="milestoneBanner" title="Click to open assigned redirect file">
-            <div class="milestone-left">
-                <span class="milestone-icon">🎉</span>
-                <div>
-                    <div class="milestone-title">10 Successful PWAs Milestone</div>
-                    <div class="milestone-subtitle">All apps deployed & running seamlessly in ecosystem</div>
-                </div>
-            </div>
-            <div class="app-count-badge" id="appCountDisplay">🚀 10 Apps Active</div>
-        </div>
+        <h1 class="brand-evolution">
+            <span class="old-brand">MirCodeStudio</span>
+            <span class="evolution-arrow">→</span>
+            <span class="new-brand">MirOne</span>
+        </h1>
 
-        <div class="controls-bar" id="controlsBar">
-            <div class="search-box">
-                <span class="search-icon">🔍</span>
-                <input type="text" id="searchInput" placeholder="Search across all 10 PWAs...">
-            </div>
+        <p class="succeeds-line">MirOne succeeds MirCodeStudio.</p>
+        <p class="vision-copy">The vision continues. The ecosystem evolves. One unified experience.</p>
 
-            <!-- Category Filter Chips -->
-            <div class="category-filter" id="categoryFilter">
-                <button class="filter-chip active" data-category="all">⚡ All <span class="chip-count">10</span></button>
-                <button class="filter-chip" data-category="favorites">⭐ Favorites <span class="chip-count" id="favCount">0</span></button>
-                <button class="filter-chip" data-category="ai">🤖 AI <span class="chip-count" id="aiCount">6</span></button>
-                <button class="filter-chip" data-category="quran-reader">📖 Quran Reader <span class="chip-count">3</span></button>
-                <button class="filter-chip" data-category="quranic">🕋 Quranic <span class="chip-count">4</span></button>
-                <button class="filter-chip" data-category="social">💬 Social <span class="chip-count">1</span></button>
-                <button class="filter-chip" data-category="speedometer">🏎️ Speedometer <span class="chip-count">2</span></button>
-                <button class="filter-chip" data-category="os">💻 OS <span class="chip-count">1</span></button>
+        <a href="https://supermanmubashir-png.github.io/MirOne" class="launch-btn" id="openMirOneBtn">
+            <span>Open MirOne</span>
+            <span>↗</span>
+        </a>
+
+        <div class="redirect-box">
+            <div class="timer-text">Auto-redirecting in <span id="countdown">5</span>s...</div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
             </div>
         </div>
-    </header>
-
-    <main>
-        <!-- APPS TAB VIEW -->
-        <section id="appsView" class="view-section active">
-            <div class="grid-container" id="appGrid">
-                <!-- Dynamically populated via JavaScript -->
-            </div>
-        </section>
-
-        <!-- NEWS TAB VIEW (Detailed & Complete Historical Log) -->
-        <section id="newsView" class="view-section">
-            <div class="news-container">
-                <div class="news-card featured">
-                    <span class="news-date">29-10-2026 • Thursday</span>
-                    <h3>⚡ UtiliX AI Major Upgrade Released!</h3>
-                    <p><strong>UtiliX AI</strong> has received a massive core architecture upgrade today! Bringing ultra-low latency response pipelines, multi-turn reasoning capabilities, and enhanced cross-app integration across the entire MIR Code Studio ecosystem.</p>
-                    <p><strong>Upgrade Highlights:</strong></p>
-                    <ul>
-                        <li>Significantly faster client-side processing speeds and improved memory optimization.</li>
-                        <li>Enhanced contextual assistance for daily problem-solving, doubt clarification, and code organization.</li>
-                        <li>Deeper backend integration for SyncBee, Smart Notes, and ecosystem AI tools.</li>
-                    </ul>
-                </div>
-
-                <div class="news-card">
-                    <span class="news-date">28-10-2026 • Wednesday</span>
-                    <h3>🌙 Noor Al Quran Powered by AyahAI & AI Tab Integration</h3>
-                    <p><strong>Noor Al Quran</strong> has received a major intelligence upgrade! It is now directly supercharged by <strong>AyahAI</strong>, providing instant contextual verse insights and Quranic commentary directly in your reading flow.</p>
-                    <p><strong>Update Details:</strong></p>
-                    <ul>
-                        <li>Direct AyahAI integration for deep verse comprehension and scholarly insights.</li>
-                        <li>Categorized under the <strong>AI</strong> filtering tab alongside AyahAI, UtiliX, Smart Notes, SyncBee, and Quran Reader+.</li>
-                    </ul>
-                </div>
-
-                <div class="news-card">
-                    <span class="news-date">25-10-2026 • Sunday</span>
-                    <h3>🎉 10 Successful Progressive Web Apps Milestone Achieved!</h3>
-                    <p><strong>MIR Code Studio</strong> has officially reached a monumental milestone today! We have successfully engineered, deployed, and integrated <strong>10 high-performance Progressive Web Applications (PWAs)</strong> into our unified master studio ecosystem.</p>
-                    <p><strong>Complete Ecosystem Lineup (10 Live PWAs):</strong></p>
-                    <ul>
-                        <li><strong>SyncBee:</strong> Seamless real-time chatting and file sending application supercharged by UtiliX AI.</li>
-                        <li><strong>UtiliX:</strong> Premier client-side AI assistant for daily task automation, multi-turn reasoning, and instant doubt resolution.</li>
-                        <li><strong>AyahAI:</strong> Flagship conversational intelligence engine built specifically for profound Islamic scholarship and general knowledge exploration.</li>
-                        <li><strong>Quran Reader+:</strong> Premium digital Quran reading experience supercharged with direct AyahAI contextual insights.</li>
-                        <li><strong>Quran Hub:</strong> Multi-engine container providing 7 different Quran reader apps in one unified seamless interface.</li>
-                        <li><strong>Noor Al Quran:</strong> Advanced Quran reader supercharged by AyahAI.</li>
-                        <li><strong>Smart Notes:</strong> Highly organized quick note-taking tool integrated with UtiliX AI text summarization and automatic categorization.</li>
-                        <li><strong>Windows 12:</strong> Futuristic client-side desktop operating system web container featuring fluid desktop layouts and settings.</li>
-                        <li><strong>Speedometer:</strong> Precision real-time GPS speed and travel metrics tracker for vehicle and journey monitoring.</li>
-                        <li><strong>Speedometer+:</strong> Advanced telemetry speed tracking with trip history logging, analog/digital HUD modes, and export capabilities.</li>
-                    </ul>
-                </div>
-
-                <div class="news-card">
-                    <span class="news-date">25-10-2026 • Sunday</span>
-                    <h3>🕋 Quran Hub Launch</h3>
-                    <p><strong>Quran Hub</strong> is officially live today! Offering a unique and immersive experience combining 7 different Quran reader apps into a single seamless PWA interface.</p>
-                    <p><strong>Key Highlights:</strong></p>
-                    <ul>
-                        <li>Switch effortlessly between 7 distinct Quran reader experiences.</li>
-                        <li>Optimized navigation and reading layouts for both mobile and desktop screens.</li>
-                        <li>Integrated directly under the Quran Reader and Quranic ecosystem tabs.</li>
-                    </ul>
-                </div>
-
-                <div class="news-card">
-                    <span class="news-date">24-10-2026 • Saturday</span>
-                    <h3>🌙 Noor Al Quran Launch</h3>
-                    <p><strong>Noor Al Quran</strong> has launched as our most advanced Quran reader application to date! Packed with cutting-edge typography, deep search capabilities, and immersive reciter features.</p>
-                    <p><strong>Key Highlights:</strong></p>
-                    <ul>
-                        <li>State-of-the-art advanced Quran reading layout and tools.</li>
-                        <li>Seamless integration into the Quran Reader tab.</li>
-                    </ul>
-                </div>
-
-                <div class="news-card">
-                    <span class="news-date">22-10-2026 • Thursday</span>
-                    <h3>✨ SyncBee Stable Update Released</h3>
-                    <p><strong>SyncBee</strong> has officially received its major stable release update today! Bringing robust performance enhancements, optimized file-sync protocols, and airtight security layers backed by UtiliX AI.</p>
-                    <p><strong>What's new in this stable release:</strong></p>
-                    <ul>
-                        <li>Production-grade socket architecture for zero-latency messaging.</li>
-                        <li>Optimized large file transfers with improved resume capabilities.</li>
-                        <li>Refined UI aesthetics fully integrated with MIR Code Studio design language.</li>
-                    </ul>
-                </div>
-
-                <div class="news-card">
-                    <span class="news-date">20-10-2026 • Tuesday</span>
-                    <h3>🚀 SyncBee Protocol & Performance Update</h3>
-                    <p><strong>SyncBee</strong> has received an advanced maintenance update today, optimizing real-time socket connections and file streaming throughput across all client devices.</p>
-                    <p><strong>Update Highlights:</strong></p>
-                    <ul>
-                        <li>Enhanced WebRTC file transfer stability for larger attachments.</li>
-                        <li>Reduced memory consumption during active background chat polling.</li>
-                        <li>Refined UI response states when communicating via UtiliX backend pipelines.</li>
-                    </ul>
-                </div>
-
-                <div class="news-card">
-                    <span class="news-date">18-10-2026 • Sunday</span>
-                    <h3>💬 SyncBee Chat & File Sending App Launched</h3>
-                    <p><strong>SyncBee</strong> is now live! Designed as a seamless chatting and file-sending application, SyncBee is supercharged by <strong>UtiliX</strong> to deliver lightning-fast peer messaging, intelligent file sharing, and automated context organization.</p>
-                    <p><strong>Key features of SyncBee:</strong></p>
-                    <ul>
-                        <li>Real-time chat and high-speed file transfers directly through web containers.</li>
-                        <li>UtiliX AI-powered message assistance and smart file search protocols.</li>
-                        <li>Integrated cleanly into the MIR Code Studio ecosystem for rapid accessibility.</li>
-                    </ul>
-                </div>
-
-                <div class="news-card">
-                    <span class="news-date">13-October-2026 • Tuesday</span>
-                    <h3>📝 Smart Notes Now Powered by UtiliX AI</h3>
-                    <p><strong>Smart Notes</strong> has received a game-changing integration! It is now fully powered by <strong>UtiliX</strong>, bringing intelligent AI summarization, automatic categorization, and smart doubt clarification directly into your note-taking workflow.</p>
-                    <p><strong>What this integration brings:</strong></p>
-                    <ul>
-                        <li>Instant AI text correction, formatting, and smart summarization.</li>
-                        <li>Automated tagging and organization powered by UtiliX.</li>
-                        <li>Moved under the AI tab for quick, centralized ecosystem access.</li>
-                    </ul>
-                </div>
-
-                <div class="news-card">
-                    <span class="news-date">12-October-2026 • Monday</span>
-                    <h3>⚡ UtiliX AI Launch & Dedicated AI Tab Integration</h3>
-                    <p><strong>UtiliX</strong> has officially launched today as the best and most powerful AI for daily tasks and doubts! Alongside this release, we have introduced a dedicated <strong>AI tab</strong> in MIR Code Studio, housing both UtiliX and AyahAI for lightning-fast access.</p>
-                    <p><strong>What is new in this release:</strong></p>
-                    <ul>
-                        <li>Dedicated AI filtering category tab for all intelligent assistant modules.</li>
-                        <li>UtiliX integration for instant daily problem-solving, doubts clarification, and smart task management.</li>
-                        <li>Another top-secret next-generation AI model is currently queued and waiting for its upcoming launch.</li>
-                    </ul>
-                </div>
-
-                <div class="news-card">
-                    <span class="news-date">12-October-2026 • Monday</span>
-                    <h3>✨ MIR Code Studio Ecosystem Update</h3>
-                    <p><strong>MIR Code Studio</strong> has received a massive feature update today! As the central hub uniting all your custom progressive web applications, this update brings enhanced performance, streamlined navigation, and powerful customization tools directly to your fingertips.</p>
-                    <p><strong>What is new in this update:</strong></p>
-                    <ul>
-                        <li><strong>One UI 8.5 Style Navigation:</strong> Enjoy fluid tab-switching between Apps, News, and Settings with a modern floating dock.</li>
-                        <li><strong>Expanded Settings Panel:</strong> Over 18+ real configuration toggles for theme glassmorphism, caching, and offline data sync.</li>
-                        <li><strong>Unified Hub Architecture:</strong> Quick-launch shortcuts for all 10 core progressive web applications.</li>
-                        <li><strong>Performance Enhancements:</strong> Optimized service worker caching and instant local storage state retention.</li>
-                    </ul>
-                </div>
-
-                <div class="news-card">
-                    <span class="news-date">11-October-2026 • Sunday</span>
-                    <h3>🚀 New AIs Are Launching Soon - Be Ready!</h3>
-                    <p>New ais are launching soon. Be ready! We are scaling up our infrastructure to support multi-turn conversational agents across all studio modules.</p>
-                    <p><strong>Upcoming Highlights:</strong></p>
-                    <ul>
-                        <li>Advanced local LLM integration for ultra-low latency response times.</li>
-                        <li>Context-aware assistance tailored for developer workflows and general queries.</li>
-                        <li>Seamless cross-device synchronization of user preferences and bookmarks.</li>
-                    </ul>
-                </div>
-
-                <div class="news-card">
-                    <span class="news-date">10-October-2026 • Saturday</span>
-                    <h3>📖 Quran Reader+ NEW UPDATE</h3>
-                    <p>Quran Reader+ is updated to 6.7.1 with AyahAI. Updates and chanalog will be updated soon.</p>
-                    <p><strong>Key Improvements:</strong></p>
-                    <ul>
-                        <li>Direct integration of AyahAI for instant contextual Quranic insights.</li>
-                        <li>Enhanced audio reciter queue stability and memory management.</li>
-                        <li>Refined typography rendering for optimal readability on mobile PWA displays.</li>
-                    </ul>
-                </div>
-
-                <div class="news-card">
-                    <span class="news-date">09-October-2026 • Friday</span>
-                    <h3>🤖 AyahAI Launched</h3>
-                    <p>AyahAI launched as the flagship conversational intelligence engine built specifically for profound Islamic scholarship and general knowledge exploration.</p>
-                    <p><strong>Core Capabilities:</strong></p>
-                    <ul>
-                        <li>Unmatched accuracy in referencing Quranic verses and Hadith collections.</li>
-                        <li>Robust multilingual support for global accessibility.</li>
-                        <li>Lightning-fast PWA container loading without external latency overhead.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- SETTINGS TAB VIEW (Real, Expanded Operational Settings) -->
-        <section id="settingsView" class="view-section">
-            <div class="settings-container">
-                <div class="setting-group-title">Navigation & Version Switching</div>
-
-                <div class="setting-item">
-                    <div class="setting-info">
-                        <span class="setting-name">Switch to Classic Version (old.html)</span>
-                        <span class="setting-desc">Switch back to the classic layout instantly</span>
-                    </div>
-                    <button class="setting-btn" id="switchToOldBtn" style="background: rgba(56, 189, 248, 0.15); color: var(--accent-color); border-color: var(--accent-color);">Switch to old.html</button>
-                </div>
-
-                <div class="setting-item">
-                    <div class="setting-info">
-                        <span class="setting-name">Milestone Banner Target File</span>
-                        <span class="setting-desc">File/page to open when tapping the milestone banner</span>
-                    </div>
-                    <input type="text" class="setting-input" id="settingRedirectFile" value="old.html">
-                </div>
-
-                <div class="setting-group-title">Visual & Theme Customization</div>
-                
-                <div class="setting-item">
-                    <div class="setting-info">
-                        <span class="setting-name">Dark Mode Aesthetic</span>
-                        <span class="setting-desc">Toggle between futuristic OLED dark and light modes</span>
-                    </div>
-                    <label class="switch">
-                        <input type="checkbox" id="settingThemeToggle" checked>
-                        <span class="slider"></span>
-                    </label>
-                </div>
-
-                <div class="setting-item">
-                    <div class="setting-info">
-                        <span class="setting-name">Infinite Background Particles</span>
-                        <span class="setting-desc">Enable smooth floating particle background animation canvas</span>
-                    </div>
-                    <label class="switch">
-                        <input type="checkbox" id="settingParticles" checked>
-                        <span class="slider"></span>
-                    </label>
-                </div>
-
-                <div class="setting-item">
-                    <div class="setting-info">
-                        <span class="setting-name">Particle Density Count</span>
-                        <span class="setting-desc">Adjust number of background glowing particles</span>
-                    </div>
-                    <select class="setting-select" id="settingParticleCount">
-                        <option value="90">Extreme (90)</option>
-                        <option value="60" selected>Balanced (60)</option>
-                        <option value="30">Lightweight (30)</option>
-                    </select>
-                </div>
-
-                <div class="setting-item">
-                    <div class="setting-info">
-                        <span class="setting-name">Rainbow Border Glowing</span>
-                        <span class="setting-desc">Continuous never-stopping border glow on cards and dock</span>
-                    </div>
-                    <label class="switch">
-                        <input type="checkbox" id="settingBorderGlow" checked>
-                        <span class="slider"></span>
-                    </label>
-                </div>
-
-                <div class="setting-group-title">Animation & Interactive Effects</div>
-
-                <div class="setting-item">
-                    <div class="setting-info">
-                        <span class="setting-name">3D Hover Elevation</span>
-                        <span class="setting-desc">Enable dynamic floating tilt on mouse card hover</span>
-                    </div>
-                    <label class="switch">
-                        <input type="checkbox" id="settingHover3D" checked>
-                        <span class="slider"></span>
-                    </label>
-                </div>
-
-                <div class="setting-item">
-                    <div class="setting-info">
-                        <span class="setting-name">Shimmer Light Sweeps</span>
-                        <span class="setting-desc">Continuous ambient light sweep animations across banners</span>
-                    </div>
-                    <label class="switch">
-                        <input type="checkbox" id="settingShimmer" checked>
-                        <span class="slider"></span>
-                    </label>
-                </div>
-
-                <div class="setting-item">
-                    <div class="setting-info">
-                        <span class="setting-name">Card Floating Pulsation</span>
-                        <span class="setting-desc">Never-stopping smooth floating pulsation on app cards</span>
-                    </div>
-                    <label class="switch">
-                        <input type="checkbox" id="settingCardPulse" checked>
-                        <span class="slider"></span>
-                    </label>
-                </div>
-
-                <div class="setting-group-title">App Launch & Navigation Behavior</div>
-
-                <div class="setting-item">
-                    <div class="setting-info">
-                        <span class="setting-name">Launch Link Target</span>
-                        <span class="setting-desc">Choose how PWAs open when clicked from dashboard</span>
-                    </div>
-                    <select class="setting-select" id="settingTarget">
-                        <option value="blank" selected>New Window / Tab (_blank)</option>
-                        <option value="self">Current Window Frame</option>
-                    </select>
-                </div>
-
-                <div class="setting-item">
-                    <div class="setting-info">
-                        <span class="setting-name">Default Startup View Filter</span>
-                        <span class="setting-desc">Select initial app view category on studio load</span>
-                    </div>
-                    <select class="setting-select" id="settingDefaultCategory">
-                        <option value="all" selected>All Apps (10)</option>
-                        <option value="favorites">⭐ Favorites Only</option>
-                        <option value="ai">🤖 AI Apps</option>
-                        <option value="quran-reader">📖 Quran Readers</option>
-                    </select>
-                </div>
-
-                <div class="setting-group-title">Performance & Data Cache</div>
-
-                <div class="setting-item">
-                    <div class="setting-info">
-                        <span class="setting-name">Export Studio Backup</span>
-                        <span class="setting-desc">Download a JSON configuration file of your app setup</span>
-                    </div>
-                    <button class="setting-btn" id="exportBtn">Export Config</button>
-                </div>
-
-                <div class="setting-item">
-                    <div class="setting-info">
-                        <span class="setting-name">Reset Favorites & Preferences</span>
-                        <span class="setting-desc">Restore original default settings and star states</span>
-                    </div>
-                    <button class="setting-btn" id="resetBtn" style="background: rgba(239, 68, 68, 0.15); color: #ef4444; border-color: rgba(239, 68, 68, 0.3);">Reset Studio</button>
-                </div>
-
-                <div class="setting-item">
-                    <div class="setting-info">
-                        <span class="setting-name">Clear Offline Cache</span>
-                        <span class="setting-desc">Flush temporary service worker assets to free storage</span>
-                    </div>
-                    <button class="setting-btn" id="clearCacheBtn">Clear Cache</button>
-                </div>
-
-                <div class="setting-group-title">About Studio</div>
-
-                <div class="setting-item">
-                    <div class="setting-info">
-                        <span class="setting-name">MIR Code Studio Ecosystem</span>
-                        <span class="setting-desc">PWA v4.7.0 (Master Edition) • Developed by Mubashir</span>
-                    </div>
-                    <span style="font-size: 0.9rem; color: var(--accent-color); font-weight: 800;">10 APPS LIVE</span>
-                </div>
-            </div>
-        </section>
     </main>
 
-    <!-- Floating Bottom Navigation Dock -->
-    <nav class="bottom-nav">
-        <button class="nav-item active" data-tab="apps">
-            <span class="nav-icon">📱</span>
-            <span>Apps (10)</span>
-        </button>
-        <button class="nav-item" data-tab="news">
-            <span class="nav-icon">📰</span>
-            <span>News</span>
-        </button>
-        <button class="nav-item" data-tab="settings">
-            <span class="nav-icon">⚙️</span>
-            <span>Settings</span>
-        </button>
-    </nav>
-
-    <!-- Toast Notification -->
-    <div class="toast" id="toast">Action completed successfully</div>
-
     <script>
-        // 10 Successful Apps Master Dataset
-        const defaultApps = [
-            {
-                id: 'syncbee',
-                title: 'SYNCBEE',
-                url: 'https://supermanmubashir-png.github.io/SyncBee',
-                icon: '💬',
-                description: 'Chatting and file sending app powered by UtiliX',
-                categories: ['ai', 'social'],
-                favorite: false
-            },
-            {
-                id: 'utilix',
-                title: 'UTILIX',
-                url: 'https://supermanmubashir-png.github.io/UtiliX',
-                icon: '⚡',
-                description: 'Best and most powerful ai for daily tasks and doubts',
-                categories: ['ai'],
-                favorite: false
-            },
-            {
-                id: 'ayah-ai',
-                title: 'AYAH AI',
-                url: 'https://supermanmubashir-png.github.io/AyahAI/',
-                icon: '🤖',
-                description: 'Most powerful AI in islamic and general topics',
-                categories: ['ai', 'quranic'],
-                favorite: false
-            },
-            {
-                id: 'quran-reader-plus',
-                title: 'QURAN READER+',
-                url: 'https://supermanmubashir-png.github.io/Quraan-Pro',
-                icon: '📖',
-                description: 'Digital Quran reading experience powered by AyahAI',
-                categories: ['ai', 'quranic', 'quran-reader'],
-                favorite: false
-            },
-            {
-                id: 'quran-hub',
-                title: 'QURAN HUB',
-                url: 'https://supermanmubashir-png.github.io/QuraanHub',
-                icon: '🕋',
-                description: '7 different Quran reader apps experience',
-                categories: ['quranic', 'quran-reader'],
-                favorite: false
-            },
-            {
-                id: 'noor-al-quran',
-                title: 'NOOR AL QURAN',
-                url: 'https://supermanmubashir-png.github.io/NoorAlQuraan/',
-                icon: '🌙',
-                description: 'Most advanced Quran reader powered by AyahAI',
-                categories: ['ai', 'quranic', 'quran-reader'],
-                favorite: false
-            },
-            {
-                id: 'smart-notes',
-                title: 'SMART NOTES',
-                url: 'https://supermanmubashir-png.github.io/SmartNotes',
-                icon: '📝',
-                description: 'Quick and organized note-taking tool powered by UtiliX AI',
-                categories: ['ai'],
-                favorite: false
-            },
-            {
-                id: 'windows-12',
-                title: 'WINDOWS 12',
-                url: 'https://supermanmubashir-png.github.io/Windows12/',
-                icon: '💻',
-                description: 'Futuristic desktop OS web interface',
-                categories: ['os'],
-                favorite: false
-            },
-            {
-                id: 'speedometer',
-                title: 'SPEEDOMETER',
-                url: 'https://supermanmubashir-png.github.io/Speedometer/',
-                icon: '🏎️',
-                description: 'Real-time speed and travel tracking tool',
-                categories: ['speedometer'],
-                favorite: false
-            },
-            {
-                id: 'speedometer-plus',
-                title: 'SPEEDOMETER+',
-                url: 'https://supermanmubashir-png.github.io/SpeedometerPlus/',
-                icon: '🚀',
-                description: 'Advanced real-time speed and travel tracking tool',
-                categories: ['speedometer'],
-                favorite: false
-            }
-        ];
+        const targetUrl = 'https://supermanmubashir-png.github.io/MirOne';
+        const countdownEl = document.getElementById('countdown');
+        const progressFill = document.getElementById('progressFill');
 
-        // State Management
-        let savedApps = JSON.parse(localStorage.getItem('mir_code_studio_apps')) || [];
-        let apps = defaultApps.map(defApp => {
-            const existing = savedApps.find(s => s.id === defApp.id || (defApp.id === 'syncbee' && s.id === 'connectly') || (defApp.id === 'quran-reader-plus' && s.id === 'quraan-pro'));
-            return existing ? { ...defApp, favorite: existing.favorite, categories: defApp.categories, description: defApp.description } : defApp;
-        });
+        // 5-Second Auto Redirect Timer with Smooth Progress Bar
+        const totalDuration = 5000;
+        const startTime = performance.now();
 
-        let currentFilter = 'all';
-        let searchQuery = '';
+        function updateTimer(now) {
+            const elapsed = now - startTime;
+            const remainingMs = Math.max(0, totalDuration - elapsed);
+            const secondsLeft = Math.ceil(remainingMs / 1000);
+            const progressRatio = remainingMs / totalDuration;
 
-        // DOM Elements
-        const appGrid = document.getElementById('appGrid');
-        const searchInput = document.getElementById('searchInput');
-        const categoryFilter = document.getElementById('categoryFilter');
-        const themeToggle = document.getElementById('themeToggle');
-        const settingThemeToggle = document.getElementById('settingThemeToggle');
-        const settingRedirectFile = document.getElementById('settingRedirectFile');
-        const milestoneBanner = document.getElementById('milestoneBanner');
-        const switchToOldBtn = document.getElementById('switchToOldBtn');
-        const toast = document.getElementById('toast');
-        const headerTitle = document.getElementById('headerTitle');
-        const controlsBar = document.getElementById('controlsBar');
-        const favCount = document.getElementById('favCount');
-        const aiCount = document.getElementById('aiCount');
+            countdownEl.textContent = secondsLeft;
+            progressFill.style.transform = `scaleX(${progressRatio})`;
 
-        // Redirect / Version Switch Handling
-        const savedRedirectFile = localStorage.getItem('mir_code_studio_redirect_file') || 'old.html';
-        settingRedirectFile.value = savedRedirectFile;
-
-        settingRedirectFile.addEventListener('input', (e) => {
-            const val = e.target.value.trim() || 'old.html';
-            localStorage.setItem('mir_code_studio_redirect_file', val);
-        });
-
-        milestoneBanner.addEventListener('click', () => {
-            const targetFile = localStorage.getItem('mir_code_studio_redirect_file') || 'old.html';
-            showToast(`Redirecting to ${targetFile}...`);
-            setTimeout(() => {
-                window.location.href = targetFile;
-            }, 600);
-        });
-
-        switchToOldBtn.addEventListener('click', () => {
-            showToast('Switching to old.html...');
-            setTimeout(() => {
-                window.location.href = 'old.html';
-            }, 600);
-        });
-
-        // Tab Navigation Logic
-        const navItems = document.querySelectorAll('.nav-item');
-        const views = {
-            apps: document.getElementById('appsView'),
-            news: document.getElementById('newsView'),
-            settings: document.getElementById('settingsView')
-        };
-
-        navItems.forEach(item => {
-            item.addEventListener('click', () => {
-                navItems.forEach(nav => nav.classList.remove('active'));
-                item.classList.add('active');
-
-                const tabName = item.getAttribute('data-tab');
-                Object.values(views).forEach(v => v.classList.remove('active'));
-                views[tabName].classList.add('active');
-
-                if (tabName === 'apps') {
-                    headerTitle.textContent = 'MIR Code Studio';
-                    controlsBar.style.display = 'flex';
-                } else if (tabName === 'news') {
-                    headerTitle.textContent = 'Studio News & Updates';
-                    controlsBar.style.display = 'none';
-                } else if (tabName === 'settings') {
-                    headerTitle.textContent = 'Studio Settings';
-                    controlsBar.style.display = 'none';
-                }
-
-                showToast(`Switched to ${tabName.toUpperCase()}`);
-            });
-        });
-
-        // Theme Initializer
-        const savedTheme = localStorage.getItem('mir_code_studio_theme') || 'dark';
-        document.documentElement.setAttribute('data-theme', savedTheme);
-        settingThemeToggle.checked = savedTheme === 'dark';
-
-        function toggleAppTheme() {
-            const currentTheme = document.documentElement.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', newTheme);
-            localStorage.setItem('mir_code_studio_theme', newTheme);
-            settingThemeToggle.checked = newTheme === 'dark';
-            showToast(`Switched to ${newTheme} mode`);
-        }
-
-        themeToggle.addEventListener('click', toggleAppTheme);
-        settingThemeToggle.addEventListener('change', toggleAppTheme);
-
-        // Render Apps
-        function renderApps() {
-            appGrid.innerHTML = '';
-
-            const favs = apps.filter(a => a.favorite).length;
-            if(favCount) favCount.textContent = favs;
-
-            const ais = apps.filter(a => (a.categories || []).includes('ai')).length;
-            if(aiCount) aiCount.textContent = ais;
-
-            let filtered = apps.filter(app => {
-                const matchesSearch = app.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                                      app.description.toLowerCase().includes(searchQuery.toLowerCase());
-                
-                let matchesCategory = true;
-                if (currentFilter === 'favorites') {
-                    matchesCategory = app.favorite;
-                } else if (currentFilter !== 'all') {
-                    const cats = app.categories || [app.category];
-                    matchesCategory = cats.includes(currentFilter);
-                }
-                return matchesSearch && matchesCategory;
-            });
-
-            if (filtered.length === 0) {
-                appGrid.innerHTML = `
-                    <div class="empty-state">
-                        <span>📭</span>
-                        <p>No applications match your search criteria</p>
-                    </div>
-                `;
-                return;
-            }
-
-            filtered.forEach(app => {
-                const card = document.createElement('a');
-                card.href = app.url;
-                card.target = '_blank';
-                card.className = 'pwa-card';
-                
-                const badgesHtml = (app.categories || []).map(cat => `<span class="badge">${cat}</span>`).join('');
-                
-                card.innerHTML = `
-                    <div class="card-header">
-                        <div class="icon-wrapper">${app.icon}</div>
-                        <div class="card-actions" onclick="event.preventDefault();">
-                            <button class="action-icon-btn favorite ${app.favorite ? 'active' : ''}" onclick="toggleFavorite('${app.id}')" title="Favorite">
-                                ${app.favorite ? '⭐' : '☆'}
-                            </button>
-                            <button class="action-icon-btn" onclick="shareApp('${app.url}', '${app.title}')" title="Share App">
-                                🔗
-                            </button>
-                        </div>
-                    </div>
-                    <div class="label">${app.title}</div>
-                    <div class="description">${app.description}</div>
-                    <div class="card-footer">
-                        <div class="badge-list">${badgesHtml}</div>
-                        <span class="launch-hint">Launch ↗</span>
-                    </div>
-                `;
-                appGrid.appendChild(card);
-            });
-        }
-
-        // Search & Filter Listeners
-        searchInput.addEventListener('input', (e) => {
-            searchQuery = e.target.value;
-            renderApps();
-        });
-
-        categoryFilter.addEventListener('click', (e) => {
-            const chip = e.target.closest('.filter-chip');
-            if (chip) {
-                document.querySelectorAll('.filter-chip').forEach(btn => btn.classList.remove('active'));
-                chip.classList.add('active');
-                currentFilter = chip.getAttribute('data-category');
-                renderApps();
-            }
-        });
-
-        // Favorite Functionality
-        window.toggleFavorite = function(id) {
-            apps = apps.map(app => app.id === id ? { ...app, favorite: !app.favorite } : app);
-            saveAndRender();
-            showToast('Favorites updated');
-        };
-
-        // Share Functionality
-        window.shareApp = function(url, title) {
-            if (navigator.share) {
-                navigator.share({ title: title, url: url }).catch(() => {});
+            if (remainingMs > 0) {
+                requestAnimationFrame(updateTimer);
             } else {
-                navigator.clipboard.writeText(url);
-                showToast('Link copied to clipboard!');
+                window.location.href = targetUrl;
             }
-        };
-
-        // Settings Buttons Actions
-        document.getElementById('exportBtn').addEventListener('click', () => {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(apps, null, 2));
-            const downloadAnchor = document.createElement('a');
-            downloadAnchor.setAttribute("href", dataStr);
-            downloadAnchor.setAttribute("download", "mir_code_studio_backup.json");
-            document.body.appendChild(downloadAnchor);
-            downloadAnchor.click();
-            downloadAnchor.remove();
-            showToast('Config backup exported!');
-        });
-
-        document.getElementById('resetBtn').addEventListener('click', () => {
-            localStorage.removeItem('mir_code_studio_apps');
-            apps = defaultApps;
-            renderApps();
-            showToast('Studio settings reset to default');
-        });
-
-        document.getElementById('clearCacheBtn').addEventListener('click', () => {
-            if('caches' in window) {
-                caches.keys().then(names => {
-                    names.forEach(name => caches.delete(name));
-                });
-            }
-            showToast('Offline cache wiped successfully!');
-        });
-
-        function saveAndRender() {
-            localStorage.setItem('mir_code_studio_apps', JSON.stringify(apps));
-            renderApps();
         }
 
-        function showToast(message) {
-            toast.textContent = message;
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 2400);
-        }
+        requestAnimationFrame(updateTimer);
 
-        // Particle Canvas Background Script
+        // Connected Constellation & Rising Particle Canvas Animation
         const canvas = document.getElementById('bgCanvas');
         const ctx = canvas.getContext('2d');
         let particles = [];
-        let particleCount = parseInt(document.getElementById('settingParticleCount')?.value || '60');
 
         function resizeCanvas() {
             canvas.width = window.innerWidth;
@@ -1586,55 +436,67 @@
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
 
+        const colors = ['56, 189, 248', '168, 85, 247', '236, 72, 153'];
+
         class Particle {
             constructor() {
-                this.x = Math.random() * canvas.width;
+                this.reset();
                 this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2.5 + 0.8;
-                this.speedX = Math.random() * 0.6 - 0.3;
-                this.speedY = Math.random() * -0.6 - 0.15;
-                this.opacity = Math.random() * 0.8 + 0.2;
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + 10;
+                this.size = Math.random() * 2.4 + 0.8;
+                this.speedX = (Math.random() - 0.5) * 0.7;
+                this.speedY = -(Math.random() * 0.8 + 0.25);
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.opacity = Math.random() * 0.75 + 0.25;
             }
             update() {
                 this.x += this.speedX;
                 this.y += this.speedY;
-                if (this.y < 0) this.y = canvas.height;
+                if (this.y < -10) this.reset();
                 if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
             }
             draw() {
-                ctx.fillStyle = `rgba(56, 189, 248, ${this.opacity})`;
+                ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                 ctx.fill();
             }
         }
 
-        function initParticles() {
-            particles = [];
-            for (let i = 0; i < particleCount; i++) {
-                particles.push(new Particle());
-            }
+        for (let i = 0; i < 75; i++) {
+            particles.push(new Particle());
         }
-        initParticles();
 
-        document.getElementById('settingParticleCount')?.addEventListener('change', (e) => {
-            particleCount = parseInt(e.target.value);
-            initParticles();
-            showToast(`Particle density set to ${particleCount}`);
-        });
-
-        function animateParticles() {
+        function animate() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => {
-                p.update();
-                p.draw();
-            });
-            requestAnimationFrame(animateParticles);
-        }
-        animateParticles();
 
-        // Initial Render
-        renderApps();
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.hypot(dx, dy);
+
+                    if (dist < 115) {
+                        ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 115) * 0.22})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
     </script>
 </body>
 </html>
